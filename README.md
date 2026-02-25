@@ -1,0 +1,4 @@
+- vcvarsall x64
+- cmake -G Ninja -S . -B build
+- cmake --build build
+- build\pycharm-debug-threads.exe
