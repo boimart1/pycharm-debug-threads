@@ -26,6 +26,7 @@ $ .venv\Scripts\activate.bat
 
 # setup vcvars
 # - only when building with MSVC.
+# - the path depends on your Visual Studio install location.
 $ pushd "C:\Program Files\Microsoft Visual Studio\2022\Preview\VC\Auxiliary\Build"
 $ vcvarsall x64
 $ popd
