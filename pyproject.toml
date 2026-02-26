@@ -1,13 +1,9 @@
-[build-system]
-requires = ["setuptools>=45", "wheel"]
-build-backend = "setuptools.build_meta"
-
 [project]
 name = "pycharm-debug-threads"
-version = "0.1.0"
-description = "Basic project with PyCharm debugger"
+version = "0.0.0"
+description = "Project demonstrating pydevd-pycharm fails to hit breakpoints hit from different different native threads"
 requires-python = ">=3.10"
 dependencies = [
     "pydevd-pycharm~=253.30387.173",
-    "pydevd",
+#   "pydevd",
 ]
