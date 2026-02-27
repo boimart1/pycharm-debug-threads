@@ -1,13 +1,9 @@
-# Native multithreading pydevd-pycharm breakpoint issue
+# Native multithreading issue with PyCharm's "Attach to DAP"
 
-This is a simple demo project demonstrating an issue with pydevd-pycharm.
+This is a simple demo project demonstrating an issue with PyCharm 2026.1's
+"Attach to DAP" debug configuration.
 
-When pydevd-pycharm is initialized from one system thread, breakpoints will only be hit
-on that same system thread. If another system thread is created (either from an extension
-module or from the C/C++ program embedding the Python interpreter), and Python code
-is called from that system thread, then Python breakpoints are not hit in that thread.
-
-This issue does not exist with pydevd.
+See: https://youtrack.jetbrains.com/issue/PY-88017/debugpy-Debugger-freezes-hang-after-breakpoint-hit-on-non-main-native-thread-in-embedded-Python-interpreter
 
 ## Setup
 
@@ -47,29 +43,21 @@ $ build\demo.exe
 
 ## Demo - PyCharm
 
-To execute the demo, configure and execute a Python Debug Server in Pycharm (Pro version only),
+To execute the demo, configure an "Attach to DAP" debug configuration in PyCharm,
 using host "localhost" and port "5678". Set a breakpoint in foo.py in the body of `fn()`.
-Then build and run the demo program as described above.
+Then build and run the demo program as described above. Once execution reaches
+`debugpy.wait_for_client()`, launch the "Attach to DAP" debug configuration
+to attach to the program.
 
-The breakpoint is expected to be hit three times, with the same thread ID
-for the first and third hits (main thread), and a different one for the second hit
-(`std::async` thread).
-
-The breakpoint is hit only twice, both times with the same thread ID.
-
-As a workaround, a call to `pydevd_pycharm.settrace()` may be
-inserted at the beginning of the function.
+Then use Resume Program (F5) each time a breakpoint is hit. When a breakpoint is hit
+from the non-main thread, the Resume Program will instead make the program hang.
 
 
-## Demo - VS Code + pydevd
+## Demo - VS Code
 
-With a few changes, this demo can demonstrate the working behavior with pydevd.
+Set a breakpoint in foo.py in the body of `fn()`. Then build and run the demo program
+as described above. Once execution reaches `debugpy.wait_for_client()`, launch the
+"Python Remote Connect" configuration (see `.vscode/launch.json`) to attach to the program.
 
-In pyproject.toml, replace the `pydevd-pycharm` requirement with
-the `pydevd` requirement.
-
-Open this directory with VS Code, and debug the "Python Remote Listen"
-launch configuration. Set a breakpoint in foo.py in the body of `fn()`.
-Then build and run the demo program as described above.
-
-The breakpoint is hit all three times.
+Then use Resume Program (F5) each time a breakpoint is hit. The program does not hang,
+even when a breakpoint is hit from the non-main thread.

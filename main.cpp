@@ -15,7 +15,7 @@ void init_python() {
 
     PyConfig config;
     PyConfig_InitIsolatedConfig(&config);
-    PyWideStringList_Append(&config.xoptions, L"-Xfrozen_modules=0");
+    PyWideStringList_Append(&config.xoptions, L"frozen_modules=off");
     py::initialize_interpreter(&config, {}, {}, false);
     PyConfig_Clear(&config);
 

@@ -2,10 +2,10 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Python Remote Listen",
+      "name": "Python Remote Connect",
       "type": "debugpy",
       "request": "attach",
-      "listen": {
+      "connect": {
         "host": "localhost",
         "port": 5678
       },
